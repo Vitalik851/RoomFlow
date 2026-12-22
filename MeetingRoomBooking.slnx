@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <File Path="src/docker-compose.yml" />
+    <Project Path="src/MeetingRoomBooking.Application/MeetingRoomBooking.Application.csproj" />
+    <Project Path="src/MeetingRoomBooking.Domain/MeetingRoomBooking.Domain.csproj" />
+    <Project Path="src/MeetingRoomBooking.Infrastructure/MeetingRoomBooking.Infrastructure.csproj" />
+    <Project Path="src/MeetingRoomBooking.WebAPI/MeetingRoomBooking.WebAPI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeetingRoomBooking.Tests/MeetingRoomBooking.Tests.csproj" />
+  </Folder>
+</Solution>

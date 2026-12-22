@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mrb-db
+    environment:
+      POSTGRES_USER: mrb
+      POSTGRES_PASSWORD: mrb_password
+      POSTGRES_DB: meetingrooms
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mrb -d meetingrooms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: mrb-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=meetingrooms;Username=mrb;Password=mrb_password"
+      Jwt__SigningKey: "ThisIsAVeryLongAndSecureSecretKeyForJwtTokenSigning123456!"
+      Seed__ApplyMigrations: "true"
+      Seed__SampleRooms: "true"
+      Seed__AdminEmail: "admin@mrb.local"
+      Seed__AdminPassword: "AdminPassword123!"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

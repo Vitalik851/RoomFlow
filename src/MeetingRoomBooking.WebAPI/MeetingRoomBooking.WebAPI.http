@@ -1,0 +1,6 @@
+@MeetingRoomBooking.WebAPI_HostAddress = http://localhost:5159
+
+GET {{MeetingRoomBooking.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

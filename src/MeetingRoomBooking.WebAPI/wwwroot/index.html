@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meeting Room Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Meeting Room Booking</h1>
+    <div id="session" class="session" hidden>
+      <span id="who"></span>
+      <span id="live" class="badge badge-offline" title="Real-time connection">offline</span>
+      <button id="sign-out" class="link">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Sign-in. Everything else stays hidden until there is a token. -->
+  <main id="gate" class="gate">
+    <form id="auth-form" class="card">
+      <h2 id="auth-title">Sign in</h2>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required minlength="8" />
+
+      <label for="display-name" class="register-only">Display name</label>
+      <input id="display-name" type="text" class="register-only" autocomplete="name" />
+
+      <button type="submit" class="primary" id="auth-submit">Sign in</button>
+      <p class="muted">
+        <span id="auth-switch-text">No account yet?</span>
+        <button type="button" class="link" id="auth-switch">Register</button>
+      </p>
+      <p id="auth-error" class="error" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <main id="app" class="layout" hidden>
+    <aside class="panel">
+      <h2>Rooms</h2>
+      <ul id="rooms" class="rooms"></ul>
+
+      <form id="room-form" class="card admin-only" hidden>
+        <h3>Add a room</h3>
+        <label for="room-name">Name</label>
+        <input id="room-name" type="text" required />
+        <label for="room-capacity">Capacity</label>
+        <input id="room-capacity" type="number" min="1" value="8" required />
+        <label for="room-location">Location</label>
+        <input id="room-location" type="text" placeholder="Level 2" />
+        <button type="submit" class="primary">Create room</button>
+      </form>
+
+      <h2>My bookings</h2>
+      <ul id="my-bookings" class="bookings"></ul>
+    </aside>
+
+    <section class="panel grid-panel">
+      <div class="grid-header">
+        <h2 id="grid-title">Pick a room</h2>
+        <div class="controls">
+          <label for="day">Day</label>
+          <input id="day" type="date" />
+          <label for="duration">Duration</label>
+          <select id="duration">
+            <option value="30">30 min</option>
+            <option value="60" selected>1 hour</option>
+            <option value="90">1.5 hours</option>
+            <option value="120">2 hours</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="grid-message" class="muted"></p>
+      <div id="grid" class="grid" aria-live="polite"></div>
+
+      <p class="legend">
+        <span class="swatch free"></span> free
+        <span class="swatch mine"></span> yours
+        <span class="swatch taken"></span> taken
+      </p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="https://unpkg.com/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
